@@ -27,7 +27,38 @@ const dialogBody = document.getElementById("dialogBody");
 const dialogCloseBtn = document.getElementById("dialogCloseBtn");
 const dialogOkBtn = document.getElementById("dialogOkBtn");
 
+const networkReminderShown = new Set();
+
+function showNetworkSetup() {
+  const mode = connectionType.value;
+  if (mode === "modbus_rtu_serial") return;
+  dialogContent.network.title = mode === "s7_tcp" ? "Siemens S7 — network setup" : "Modbus TCP — network setup";
+  networkReminderShown.add(mode);
+  showDialog("network");
+}
+
 const dialogContent = {
+  network: {
+    title: "Network setup",
+    body: `
+      <h3>Put the computer and device on the same subnet</h3>
+      <p>For a direct Ethernet connection or a local switch, configure the network adapter on the <strong>computer running this utility</strong> to match the device's subnet.</p>
+      <p>If the adapter does not already have a suitable address, set a <strong>manual / static IPv4 address</strong> in your operating system's network settings.</p>
+      <dl class="network-example">
+        <dt>Example PLC / device IP</dt><dd>192.168.1.10</dd>
+        <dt>Computer static IP</dt><dd>192.168.1.20</dd>
+        <dt>Subnet mask on both</dt><dd>255.255.255.0 (/24)</dd>
+      </dl>
+      <p>These are examples. Use an unused computer address in your actual device subnet. <strong>Never assign the same IP to both devices.</strong> For example, 192.168.0.20/24 is not in the same subnet as 192.168.1.10/24.</p>
+      <ul>
+        <li>Enter the <strong>PLC / device IP</strong> in Remote host, not the computer's IP.</li>
+        <li>Modbus TCP normally uses port <strong>502</strong>; Siemens S7 uses <strong>102</strong>.</li>
+        <li>A gateway is not required for a direct connection on the same subnet. Use your network's assigned gateway when routing is required.</li>
+        <li>If DHCP already provides a suitable address, no static-IP change is needed. Different subnets can communicate through a correctly configured router.</li>
+      </ul>
+      <p>This dialog provides guidance only; the utility does not change or verify your computer's network settings. Close it, check the adapter settings, then click <strong>Establish Connection</strong>.</p>
+    `,
+  },
   help: {
     title: "Help",
     body: `
@@ -390,7 +421,12 @@ function validateNetworkMode() {
 }
 
 async function connectDevice() {
-  if (busy || timer || !form.reportValidity()) return;
+  if (busy || timer) return;
+  if (connectionType.value !== "modbus_rtu_serial" && !networkReminderShown.has(connectionType.value)) {
+    showNetworkSetup();
+    return;
+  }
+  if (!form.reportValidity()) return;
 
   try {
     validateNetworkMode();
@@ -592,6 +628,7 @@ function updateConnectionMode() {
   const serialFields = ["serial_port", "baudrate", "word_length", "parity", "stop_bits"];
   const tcpMode = connectionType.value !== "modbus_rtu_serial";
   const s7Mode = connectionType.value === "s7_tcp";
+  document.getElementById("networkSetupBtn").hidden = !tcpMode;
   document.getElementById("s7Fields").hidden = !s7Mode;
   document.getElementById("readFields").hidden = s7Mode;
   document.getElementById("serialFields").hidden = tcpMode;
@@ -620,6 +657,7 @@ function updateConnectionMode() {
 }
 
 form.addEventListener("submit", event => event.preventDefault());
+document.getElementById("networkSetupBtn").addEventListener("click", showNetworkSetup);
 document.getElementById("sidebarHelpBtn").addEventListener("click", () => showDialog("help"));
 document.getElementById("exportBtn").addEventListener("click", exportCsv);
 for (const id of ["device_id", "function_code", "start_address", "address_mode", "length", "s7_area", "s7_db", "s7_offset", "s7_type", "s7_count"]) {
@@ -677,6 +715,7 @@ connectionType.addEventListener("change", () => {
   if (connectionType.value === "s7_tcp" && !ipInput.value) ipInput.value = "192.168.1.10";
   updateConnectionMode();
   handleTransportFieldChange();
+  if (connectionType.value !== "modbus_rtu_serial" && !networkReminderShown.has(connectionType.value)) showNetworkSetup();
 });
 ipVersion.addEventListener("change", () => {
   updateConnectionMode();

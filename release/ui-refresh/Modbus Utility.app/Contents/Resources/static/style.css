@@ -158,3 +158,8 @@ tbody tr:has(.empty):hover { background: #fff; }
   .empty { height: 200px; }
   .status-bar { font-size: 9px; }
 }
+
+.network-setup-button { clear: both; display: block; width: 100%; margin-bottom: 12px; text-align: left; font-size: 11px; color: #225b94; }
+.network-example { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px; border: 1px solid #d3dce6; background: #f4f7fa; font-size: 11px; }
+.network-example dt { color: #536477; }
+.network-example dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }

@@ -146,6 +146,21 @@ MODBUS_PORT=8081 .venv/bin/python app.py
 An explicitly selected port is used exactly; if it is occupied, the app prints
 a short error. Stop a copy you started in another terminal with Ctrl+C.
 
+## Network setup reminder (TCP and S7)
+
+Selecting Modbus TCP or Siemens S7 shows a network setup dialog once per protocol
+per page session. For the initially selected TCP mode, it appears on the first
+Establish Connection attempt. Close the reminder, check the adapter settings,
+and click Establish Connection again. Reopen it using **Network / static IP setup**.
+RS485 does not show the network reminder.
+
+For a direct connection, the computer running the app and the device need
+compatible subnet settings. Example: device `192.168.1.10`, computer
+`192.168.1.20`, both with mask `255.255.255.0`. Use an unused computer IP;
+never duplicate the device IP. Configure a static address in the operating
+system if needed. DHCP is fine when it already provides a suitable address;
+routed networks can also work. The app does not change or verify adapter settings.
+
 ## Basic Use
 
 1. Enter the device details:

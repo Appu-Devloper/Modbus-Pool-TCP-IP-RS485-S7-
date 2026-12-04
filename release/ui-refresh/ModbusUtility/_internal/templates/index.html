@@ -6,7 +6,7 @@
   <meta name="description" content="Herin Electronics Modbus and S7 device communication utility.">
   <title>Modbus Utility | Herin Electronics</title>
   <link rel="icon" href="/logo.png" type="image/png">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='compact-2') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='network-setup-1') }}">
 </head>
 <body>
 <a class="skip-link" href="#workspace">Skip to workspace</a>
@@ -71,6 +71,7 @@
           <form id="modbusForm" class="form-layout">
             <fieldset id="connectionFields">
               <legend>Connection</legend>
+              <button id="networkSetupBtn" class="network-setup-button" type="button">Network / static IP setup</button>
               <div class="form-grid connection-grid">
                 <label>
                   <span>Connection type</span>
@@ -228,6 +229,6 @@
   </main>
         <footer class="status-bar"><span id="fileName">Untitled configuration</span><span>Mode: Modbus TCP</span><span id="connectionState">Disconnected</span></footer>    <dialog id="appDialog" class="app-dialog" aria-labelledby="dialogTitle"><div class="dialog-title"><span id="dialogTitle">Information</span><button id="dialogCloseBtn" type="button" aria-label="Close">×</button></div><div id="dialogBody" class="dialog-body"></div><div class="dialog-actions"><button id="dialogOkBtn" class="primary" type="button">OK</button></div></dialog>
 </div>
-<script src="{{ url_for('static', filename='app.js', v='compact-2') }}"></script>
+<script src="{{ url_for('static', filename='app.js', v='network-setup-1') }}"></script>
 </body>
 </html>
