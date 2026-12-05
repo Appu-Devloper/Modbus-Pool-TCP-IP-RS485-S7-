@@ -1,3 +1,17 @@
+Modbus Utility 1.1.0 — Desktop edition
+
+Launch Modbus Utility from Applications (macOS) or Start Menu (Windows).
+The Herin startup screen opens, followed by a dedicated application window.
+Help > Help Contents provides the offline user guide. Click v1.1.0 or
+Help > About Modbus Utility for publisher and version details.
+Help also includes release notes, privacy information and open-source licenses.
+Support: sales@herin.in
+
+Save configurations as JSON and export readings as CSV using system save dialogs.
+Save work before quitting. Closing the app stops polling and its local server.
+Windows requires Microsoft Edge WebView2 Runtime. Linux needs a supported
+GTK/WebKit or Qt renderer. macOS uses the built-in WKWebView engine.
+
 Modbus Utility - macOS / Linux User Guide
 Herin Electronics
 
@@ -18,39 +32,19 @@ It supports read functions:
 
 2. Installation
 
-Step 1: Extract the downloaded zip file.
+On macOS, open ModbusUtility-1.1.0-macOS-arm64.dmg, drag Modbus Utility.app
+into Applications, and eject the image. This package is for Apple Silicon Macs.
+When updating, quit the previous version before replacing it in Applications.
 
-On macOS:
-
-Step 2: Drag Modbus Utility.app to Applications.
-
-Step 3: Open Modbus Utility from Applications.
-
-On Linux:
-
-Step 2: Open the extracted ModbusUtility folder.
-
-Step 3: Run:
-
-ModbusUtility
-
-On macOS, if the system blocks the app because it is from an unidentified developer:
-
-- Right-click Modbus Utility.app
-- Click Open
-- Confirm Open
-
-You do not need to install Python, Flask, pymodbus, pyserial, or any other dependency.
+On Linux, extract the ZIP and run ModbusUtility inside the extracted folder.
+Install a supported GTK/WebKit or Qt renderer if it is not already available.
+Python and the application's Python dependencies are bundled.
 
 3. Starting The Software
 
-When ModbusUtility starts, it opens the user interface in your default browser.
-
-Default address:
-
-http://127.0.0.1:8080
-
-If port 8080 is already busy, the software automatically uses another free port and opens the correct address.
+Open Modbus Utility from Applications on macOS, or launch ModbusUtility on Linux.
+A branded startup screen appears, then the communication workspace opens in its
+own window. No browser or terminal is needed for the packaged application.
 
 4. Modbus TCP Use
 

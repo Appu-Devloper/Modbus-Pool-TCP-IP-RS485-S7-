@@ -13,6 +13,7 @@ from pymodbus.client import ModbusSerialClient, ModbusTcpClient
 from pymodbus.exceptions import ModbusException
 from serial.tools import list_ports
 from s7_reader import parse_s7, execute_s7
+from app_metadata import APP_VERSION, APP_BUILD, PUBLISHER, SUPPORT_EMAIL
 
 
 app = Flask(__name__)
@@ -21,6 +22,11 @@ app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
 @app.before_request
 def validate_api_payload():
+    if app.config.get("DESKTOP_ORIGIN"):
+        if request.host_url.rstrip('/') != app.config["DESKTOP_ORIGIN"]:
+            return jsonify(ok=False, error="Invalid desktop host."), 403
+        if request.headers.get("Origin") not in (None, app.config["DESKTOP_ORIGIN"]):
+            return jsonify(ok=False, error="Cross-origin desktop requests are not allowed."), 403
     if request.path.startswith("/api/") and request.method == "POST":
         if not request.is_json:
             return jsonify(ok=False, error="A JSON request body is required."), 415
@@ -39,6 +45,10 @@ def response_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    if app.config.get("DESKTOP_ORIGIN"):
+        # pywebview generates its native file-dialog bridge with Function().
+        # Keep inline scripts and remote sources blocked; browser mode stays stricter.
+        response.headers["Content-Security-Policy"] += "; script-src 'self' 'unsafe-eval'"
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -326,7 +336,7 @@ def is_usable_ip(ip_address: str) -> bool:
 
 @app.get("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", app_version=APP_VERSION, app_build=APP_BUILD, publisher=PUBLISHER, support_email=SUPPORT_EMAIL)
 
 
 @app.get("/logo.png")

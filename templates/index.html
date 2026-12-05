@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Herin Electronics Modbus and S7 device communication utility.">
   <title>Modbus Utility | Herin Electronics</title>
-  <link rel="icon" href="/logo.png" type="image/png">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='network-setup-1') }}">
+  <link rel="icon" href="/static/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='desktop-1.1.0') }}">
 </head>
-<body>
+<body data-version="{{ app_version }}" data-build="{{ app_build }}" data-support="{{ support_email }}">
 <a class="skip-link" href="#workspace">Skip to workspace</a>
 <div class="app">
   <header class="window-title">
-    <div class="product-title"><img src="/logo.png" alt="Herin Electronics logo"><h1>Modbus Utility</h1><span>TCP / RTU / S7</span></div>
+    <div class="product-title"><img src="/static/app-icon.png" alt="Herin Electronics logo"><h1>Modbus Utility</h1><span>TCP / RTU / S7</span></div>
     <div class="brand">HERIN <span>ELECTRONICS</span></div>
   </header>
   <div class="menu-row"><nav class="menu-bar" aria-label="Application menu">
@@ -45,13 +45,14 @@
           <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Help">Help</button>
           <div class="menu-panel">
             <button id="helpBtn" type="button">Help Contents</button>
-            <button id="infoBtn" type="button">Info</button>
-            <button id="aboutBtn" type="button">About Us</button>
+            <button id="infoBtn" type="button">Release notes</button>
+            <button id="aboutBtn" type="button">About Modbus Utility</button>
+            <button id="licensesBtn" type="button">Open-source licenses</button>
             <button id="privacyBtn" type="button">Privacy Policy</button>
           </div>
         </div>
         <input id="openFile" type="file" accept="application/json,.json" hidden>
-      </nav><button id="sidebarHelpBtn" class="help-button" type="button">Quick guide</button></div>
+      </nav><div class="product-links"><button id="versionBtn" class="help-button" type="button" aria-label="About Modbus Utility version {{ app_version }}">v{{ app_version }}</button><button id="sidebarHelpBtn" class="help-button" type="button">Help &amp; support</button></div></div>
         <div class="toolbar" aria-label="Communication actions">
           <button id="connectBtn" class="primary" type="button">Establish Connection</button>
           <button id="disconnectBtn" type="button" disabled>Disconnect</button>
@@ -229,6 +230,6 @@
   </main>
         <footer class="status-bar"><span id="fileName">Untitled configuration</span><span>Mode: Modbus TCP</span><span id="connectionState">Disconnected</span></footer>    <dialog id="appDialog" class="app-dialog" aria-labelledby="dialogTitle"><div class="dialog-title"><span id="dialogTitle">Information</span><button id="dialogCloseBtn" type="button" aria-label="Close">×</button></div><div id="dialogBody" class="dialog-body"></div><div class="dialog-actions"><button id="dialogOkBtn" class="primary" type="button">OK</button></div></dialog>
 </div>
-<script src="{{ url_for('static', filename='app.js', v='network-setup-1') }}"></script>
+<script src="{{ url_for('static', filename='app.js', v='desktop-1.1.0') }}"></script>
 </body>
 </html>

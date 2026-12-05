@@ -60,39 +60,42 @@ const dialogContent = {
     `,
   },
   help: {
-    title: "Help",
+    title: "Help & support",
     body: `
-      <h3>Using Modbus Utility</h3>
-      <ul>
-        <li>Enter the remote host, port, device ID, timeout, and read definition.</li>
-        <li>Click Establish Connection before Read Once or Start Poll.</li>
-        <li>For S7, select Siemens S7 TCP, set rack/slot, memory area, byte offset, and data type. DB31 offset 8 / REAL reads DB31.DBD8. Only reads are sent.</li>
-        <li>Use Display address (-1) when matching ModScan display addresses.</li>
-        <li>Close other Modbus masters if the device allows only one client.</li>
-        <li>For RS485, select Modbus RTU RS485 Serial and enter the serial port and line settings.</li>
-      </ul>
+      <div class="guide-intro"><span class="eyebrow">HERIN ELECTRONICS / USER GUIDE</span>
+      <h3>From connection to your first reading.</h3><p>Choose a protocol below. All device operations in this release are read only.</p></div>
+      <details open><summary>01 · Quick start</summary><ol>
+        <li>Connect your computer to the device network or USB-RS485 adapter.</li>
+        <li>Select the connection type and enter the device settings.</li>
+        <li>Choose the memory area, start address and number of values.</li>
+        <li>Select <strong>Establish Connection</strong>, then <strong>Read Once</strong>.</li>
+        <li>Use <strong>Start Poll</strong> for repeated reads and <strong>Stop</strong> to stop. Export CSV saves the latest successful block.</li>
+      </ol></details>
+      <details><summary>02 · Modbus TCP / Ethernet</summary><p>Use the device IP, usually port 502, and its configured device ID. For a direct cable connection, set the computer to a different unused IP in the same subnet. The Network / static IP setup button shows examples.</p><p>Functions 01/02 read bits; 03/04 read registers. <strong>Exact address</strong> sends the entered address; <strong>Display address (-1)</strong> subtracts one to match a one-based device manual.</p></details>
+      <details><summary>03 · Modbus RTU / RS485</summary><p>Connect the adapter and install its manufacturer's driver if needed. Select Refresh Ports, then choose your serial port. Match baud rate, word length, parity, stop bits and device ID to the slave.</p><p>A successful connection only means the serial port opened. Read Once confirms a device response. If there is none, check A/B polarity, wiring, termination and line settings.</p></details>
+      <details><summary>04 · Siemens S7</summary><p>Enter the PLC IP, port (usually 102), rack, slot and connection type. Select DB, Inputs or Markers; then choose a data type and byte offset.</p><p>Example: DB31, offset 8, REAL, count 1 reads <strong>DB31.DBD8</strong>. Absolute-address access must be enabled appropriately on the PLC. The utility does not write memory or control the CPU.</p></details>
+      <details><summary>05 · Save, open & export</summary><p>File → Save / Save As stores connection settings as JSON. File → Open loads them. Changing settings requires a new connection check. Export CSV saves the latest reading with its timestamp and raw values.</p><p>In the desktop app, choose where to save using the system file dialog. Save settings and readings before quitting; unsaved data is not restored on the next launch.</p></details>
+      <details><summary>06 · Troubleshooting</summary><ul><li><strong>Connection failed:</strong> check power, IP, port, subnet and firewall policy.</li><li><strong>Read failed:</strong> confirm device ID, register range, memory access and data type.</li><li><strong>Timeout:</strong> use a slower poll interval, increase timeout, and close competing masters.</li><li><strong>Old readings:</strong> failed reads retain the previous block with a stale-data notice; check the capture time.</li><li><strong>No serial ports:</strong> reconnect the adapter and check its driver and operating-system permissions.</li></ul></details>
+      <div class="support-card"><strong>Need help from Herin Electronics?</strong><p>Email <a href="mailto:sales@herin.in" target="_blank" rel="noopener">sales@herin.in</a>. Include the version, operating system, protocol and exact error. Remove sensitive device or network details first.</p></div>
     `,
   },
   about: {
-    title: "About Herin Electronics",
+    title: "About Modbus Utility",
     body: `
-      <h3>Herin Electronics</h3>
-      <p>Herin Electronics provides industrial electronics, automation, testing, and device communication solutions.</p>
-      <p>This utility is built for Modbus TCP testing, commissioning, and device communication workflows.</p>
+      <div class="about-identity"><img src="/static/app-icon.png" alt="Herin Electronics"><div><span class="eyebrow">HERIN ELECTRONICS</span><h3>Modbus Utility</h3><p>Version ${document.body.dataset.version} · Build ${document.body.dataset.build}</p></div></div>
+      <p class="about-lead">A local workspace for industrial device communication.</p>
+      <p>Connect, inspect and monitor Modbus TCP, Modbus RTU / RS485 and Siemens S7 devices. Save connection profiles and export captured readings for your commissioning workflow.</p>
+      <dl class="product-facts"><dt>Publisher</dt><dd>Herin Electronics</dd><dt>Operating mode</dt><dd>Read only · local device communication</dd><dt>Support</dt><dd><a href="mailto:sales@herin.in" target="_blank" rel="noopener">sales@herin.in</a></dd></dl>
+      <p class="about-note">Making Electronics Easy</p>
     `,
   },
   info: {
-    title: "Information",
-    body: `
-      <h3>Application Information</h3>
-      <ul>
-        <li>Application: Modbus Utility</li>
-        <li>Communication modes: Modbus TCP, Modbus RTU RS485, and Siemens S7 TCP</li>
-        <li>Supported read functions: 01, 02, 03, 04</li>
-        <li>Configuration files are saved as JSON from the browser.</li>
-      </ul>
-    `,
+    title: "Release notes",
+    body: `<span class="eyebrow">VERSION ${document.body.dataset.version}</span><h3>A complete desktop workspace</h3>
+      <ul><li>Dedicated application window with a branded startup screen and app icon.</li><li>Native Help menu and confirmation when quitting.</li><li>Native save dialogs for JSON profiles and CSV readings.</li><li>Expanded offline user guide, About information and visible version.</li><li>Modbus TCP, RTU and Siemens S7 read monitoring, configuration files and CSV export.</li></ul>
+      <p>Updates are installed manually by replacing the application with a newer publisher-provided release. There is no automatic update service.</p>`,
   },
+  licenses: {title: "Open-source licenses", body: '<pre id="licenseText">Loading bundled license notices…</pre>'},
   alerts: {
     title: "Alerts",
     body: `
@@ -111,7 +114,7 @@ const dialogContent = {
     body: `
       <h3>Privacy Policy</h3>
       <p>This local utility does not send Modbus data, IP addresses, or configuration files to any external server.</p>
-      <p>Configuration files are opened and saved locally through your browser. Device communication is performed only between this computer and the configured Modbus device.</p>
+      <p>Configuration files and CSV exports are saved locally. Device communication is performed between this computer and the configured Modbus or Siemens S7 device. There is no application telemetry or automatic update service.</p>
       <p>Do not store confidential network credentials or sensitive plant information in shared configuration files.</p>
     `,
   },
@@ -205,14 +208,14 @@ function clearResults(text = "Set the device parameters, connect, and select Rea
   dataBody.innerHTML = `<tr><td colspan="4" class="empty"><strong>No data received</strong><span>${escapeHtml(text)}</span></td></tr>`;
 }
 
-function exportCsv() {
+async function exportCsv() {
   if (!latestRows.length) return;
   const cell = value => '"' + String(value ?? "").replaceAll('"', '""') + '"';
   const records = [["Captured at", "Protocol", "Target", "Address", "Sent address / byte offset", "Value", "Raw hex"],
     ...latestRows.map(row => [capturedAt, connectionType.selectedOptions[0].text, connectionType.value === "modbus_rtu_serial" ? document.getElementById("serial_port").value : `${ipInput.value}:${document.getElementById("port").value}`, row.address, row.protocol_address, row.display, row.hex])];
-  const url = URL.createObjectURL(new Blob([records.map(row => row.map(cell).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}));
-  const link = document.createElement("a"); link.href = url; link.download = "herin-readings.csv"; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  try {
+    await saveText("herin-readings.csv", records.map(row => row.map(cell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+  } catch (error) { showException("Export failed", error); }
 }
 
 
@@ -233,6 +236,14 @@ function showDialog(name) {
   appDialog.classList.remove("error-dialog");
   dialogTitle.textContent = content.title;
   dialogBody.innerHTML = content.body;
+  appDialog.classList.toggle("guide-dialog", name === "help");
+  if (name === "licenses") {
+    fetch("/static/third-party.txt").then(response => {
+      if (!response.ok) throw new Error("Notices unavailable");
+      return response.text();
+    }).then(text => { const target = document.getElementById("licenseText"); if (target) target.textContent = text; })
+    .catch(() => { const target = document.getElementById("licenseText"); if (target) target.textContent = "Unable to load notices. Contact sales@herin.in."; });
+  }
   if (typeof appDialog.showModal === "function") {
     appDialog.showModal();
   } else {
@@ -328,28 +339,36 @@ function applyConfig(fileData, name = "Opened configuration") {
   setMessage(`Loaded ${name}.`);
 }
 
-function downloadConfig(name) {
-  const blob = new Blob([JSON.stringify(getConfig(), null, 2)], {
-    type: "application/json",
-  });
+async function saveText(name, content, type) {
+  if (window.pywebview?.api?.save_document) {
+    return await window.pywebview.api.save_document(name, content);
+  }
+  const url = URL.createObjectURL(new Blob([content], {type}));
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(link.href);
-  currentFileName = name;
-  fileNameEl.textContent = currentFileName;
-  setMessage(`Saved ${name}.`, "ok");
+  link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return name;
 }
 
-function saveConfig(saveAs = false) {
+async function downloadConfig(name) {
+  const saved = await saveText(name, JSON.stringify(getConfig(), null, 2), "application/json");
+  if (!saved) return;
+  currentFileName = saved;
+  fileNameEl.textContent = saved;
+  setMessage(`Saved ${saved}.`, "ok");
+}
+
+async function saveConfig(saveAs = false) {
   let name = currentFileName;
-  if (saveAs || name === "Untitled configuration") {
+  if (window.pywebview?.api?.save_document) {
+    if (name === "Untitled configuration") name = "modbus-config.json";
+  } else if (saveAs || name === "Untitled configuration") {
     name = window.prompt("Configuration file name", "modbus-config.json");
     if (!name) return;
   }
   if (!name.endsWith(".json")) name = `${name}.json`;
-  downloadConfig(name);
+  try { await downloadConfig(name); }
+  catch (error) { showException("Save failed", error); }
 }
 
 function newConfig() {
@@ -741,3 +760,6 @@ updateConnectionMode();
 bindMenuBehavior();
 setConnected(false);
 setMessage("Establish connection before reading.");
+
+document.getElementById("versionBtn").addEventListener("click", () => showDialog("about"));
+document.getElementById("licensesBtn").addEventListener("click", () => showDialog("licenses"));

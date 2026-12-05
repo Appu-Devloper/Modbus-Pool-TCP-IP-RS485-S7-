@@ -4,6 +4,20 @@ An industrial communication console by **Herin Electronics** for commissioning a
 
 The current version supports **Modbus TCP Server Remote**, **Modbus RTU RS485 Serial**, and **Siemens S7 TCP** read testing.
 
+## Desktop release 1.1.0
+
+The packaged application opens its own desktop window, with the Herin app icon,
+a startup screen, native Help menu, and confirmation before quitting. Closing
+it stops the local server. Version 1.1.0 (build 110) appears in About, the visible
+version button, macOS bundle information, and Windows executable metadata.
+
+Help includes offline TCP, RS485 and S7 guides, troubleshooting, support contact,
+release notes, privacy information and bundled third-party licenses. JSON and CSV
+saves use the system file dialog; save your work before quitting.
+
+![Desktop About screen](docs/images/desktop-about.png)
+![Desktop startup screen](docs/images/desktop-startup.png)
+
 ## Software showcase
 
 ### Communication workspace
@@ -118,7 +132,7 @@ http://127.0.0.1:8080
 
 The app uses Waitress and binds to `127.0.0.1` by default, with the Flask debugger disabled. Device traffic originates from this computer; local browser access does not prevent the backend from reaching a network PLC.
 
-For the desktop launcher, which opens the browser and chooses an available port automatically:
+For the desktop launcher, which opens a native window and chooses an available local port automatically:
 
 ```bash
 .venv/bin/python desktop_launcher.py
@@ -350,127 +364,74 @@ to load a saved configuration.
 
 Changing any connection/read field resets the connection state. Click `Establish Connection` again before reading.
 
-## Build As Downloadable Software
+## Build As Installable Software
 
-The refreshed macOS Apple Silicon package is `release/ModbusUtility-Darwin-arm64-UI.zip`.
-It includes the updated interface and S7 support, and was smoke-tested against the
-local S7 simulator. It is not Developer ID signed or notarized. Older archives
-are not the result of this UI build. Windows and Linux packages require rebuilding
-on their target platforms.
+Users download one file, with Python and dependencies included:
 
+- **Windows:** open `ModbusUtilitySetup-Windows.exe`, follow the wizard, then
+  launch from Start Menu. Includes optional desktop shortcut and uninstall via
+  Settings > Apps. Installation requires administrator permission; launch from
+  the normal Start Menu account.
+- **macOS:** open `ModbusUtility-1.1.0-macOS-<architecture>.dmg`, drag **Modbus Utility**
+  into **Applications**, eject the disk image, then launch from Applications.
 
-This project can be packaged as a desktop-style application using PyInstaller.
+The interface opens in its own desktop window. The desktop launcher binds only to
+127.0.0.1; installation does not add firewall exceptions or a system service.
 
-The packaged app starts a local server internally and opens the UI in the user's default browser. Users do not need to manually run Flask.
+### Windows builds
 
-### Build On macOS / Linux
-
-From the project folder:
-
-```bash
-chmod +x build_app.sh
-./build_app.sh
-```
-
-The zip file will be created in:
-
-```text
-release/
-```
-
-Example:
-
-```text
-release/ModbusUtility-Darwin-arm64.zip
-```
-
-### What To Share
-
-Send the generated zip file to users.
-
-The user should:
-
-1. Extract the zip.
-2. On macOS, drag `Modbus Utility.app` into Applications and open it there.
-3. On Linux, open the `ModbusUtility` folder and run `ModbusUtility`.
-
-The app opens:
-
-```text
-http://127.0.0.1:8080
-```
-
-automatically in the browser.
-
-### Windows: Create the Installer ZIP
-
-Perform these steps on the Windows computer used to build the release.
-Internet access is needed while downloading the build dependencies.
-
-1. Install 64-bit Python 3.12 from https://www.python.org/downloads/windows/.
-   Enable **Add Python to PATH** in the installer.
-2. Install **Inno Setup 6** from https://jrsoftware.org/isdl.php using its
-   default installation location.
-3. Copy the project to Windows, or extract
-   `ModbusUtility-Windows-Build-Kit.zip` with **Extract All**.
-4. Open the extracted project folder and double-click **BUILD_WINDOWS.bat**.
-   Keep the window open until it reports that the user download ZIP was created.
-   The first build downloads Python dependencies and may take several minutes.
-5. Open the `release` folder. Share **ModbusUtility-Windows-Installer.zip**
-   with users by email, a download link, or a USB drive.
-
-Alternatively, open PowerShell in the extracted project folder and run:
+Build on 64-bit Windows with 64-bit Python 3.12 and Inno Setup 6 installed.
+Double-click `BUILD_WINDOWS.bat` to produce an explicitly `UNSIGNED` test installer.
+For a signed release, install Windows SDK SignTool, put `signtool.exe` on PATH,
+and provision your trusted code-signing certificate in the current user's
+certificate store (with access to its hardware/provider-backed private key):
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\build_windows.ps1
+.\build_windows.ps1 -SignedRelease -CertificateThumbprint YOUR_40_HEX_THUMBPRINT
 ```
 
-Successful builds produce:
+The script signs the application and configures Inno to sign setup and its
+uninstaller with SHA-256 and a timestamp. Signing or installer verification
+failure stops publication. Share the newly generated `.exe` and `.exe.sha256`
+from `release/` directly; no ZIP extraction is necessary.
 
-```text
-release/
-  ModbusUtilitySetup-Windows.exe
-  ModbusUtility-Windows-Installer.zip
+### macOS builds
+
+Run `./build_app.sh` on the target Mac architecture to create an `UNSIGNED` test
+DMG. For public distribution, provision a Developer ID Application certificate
+and its private key in Keychain, install Xcode command-line tools, and configure
+a `notarytool` keychain profile. Then run:
+
+```bash
+SIGNED_RELEASE=1 \
+MACOS_SIGN_IDENTITY="Developer ID Application: Your Company (TEAMID)" \
+MACOS_NOTARY_PROFILE="your-notary-profile" ./build_app.sh
 ```
 
-The installer ZIP contains `ModbusUtilitySetup-Windows.exe` and `README.txt`.
-The build-kit ZIP contains source and build tools; it is for the person creating
-releases. Give end users the **Installer.zip** generated on Windows.
+This enables hardened runtime signing through PyInstaller, submits the app and
+DMG to Apple for notarization, staples the tickets, and validates the result
+before copying it to `release/`. Build and test separately for Apple Silicon and
+Intel Macs. Linux still produces a portable ZIP.
 
-If a build fails, read the error in the window, correct it, and run
-`BUILD_WINDOWS.bat` again. If Python is not found, reinstall Python with
-**Add Python to PATH**, then reopen the build window. If Inno Setup is not found,
-install Inno Setup 6 in its default location. Do not distribute an older ZIP
-as the result of a failed build.
+### Release security and validation
 
-### Windows: Steps for Users Installing the Software
+Signing requires real publisher credentials; these are not included in this
+repository. Never commit private keys or passwords. Unsigned builds are for
+internal testing. Do not ask users to disable antivirus or Gatekeeper.
+Signing establishes publisher identity and integrity; it does not guarantee
+absence of vulnerabilities or eliminate every operating-system warning.
 
-1. Save `ModbusUtility-Windows-Installer.zip` on your computer.
-2. Right-click the ZIP and choose **Extract All**.
-3. Open the extracted folder and double-click **ModbusUtilitySetup-Windows.exe**.
-4. Approve the administrator prompt and follow the installation wizard.
-5. Select **Create a desktop shortcut** if wanted, then complete installation.
-6. Open **Modbus Utility** from the Start Menu or the desktop shortcut.
-   The interface opens in your default browser automatically.
+Before distribution, test install, launch, upgrade, and uninstall on clean target
+systems. On Windows verify the installed app and `unins000.exe` with
+`signtool verify /pa /all /tw <path>`. Check publisher details, and test TCP,
+RS485 and S7 against intended equipment. Publish checksums over your trusted
+download channel. Older release archives do not include the 1.1.0 desktop improvements. Use the versioned 1.1.0 artifact after rebuilding.
+Dependencies and application security still need review before a public release;
+this packaging change is not a full security audit or industrial certification.
 
-Python and application dependencies are included. End users do not need to
-install Python or Inno Setup, or run commands. A USB-RS485 adapter may require
-its manufacturer's Windows driver.
-
-To uninstall, open Windows **Settings > Apps**, find **Modbus Utility**, and
-choose **Uninstall**.
-
-The installer creates a Program Files installation, Start Menu shortcuts,
-an optional desktop shortcut, and an uninstaller. Windows builds must be
-created and tested on Windows; the macOS ZIP cannot run on Windows.
-
-### Notes
-
-- For RS485, the app must run on the computer where the USB-RS485 adapter is connected.
-- For Modbus TCP, the app must run on a computer that can reach the device network.
-- macOS Gatekeeper may warn users because the app is not code-signed.
-- For commercial distribution, code-sign and notarize the macOS build.
+References: [Microsoft signing guidance](https://learn.microsoft.com/en-us/windows/win32/seccrypto/using-signtool-to-sign-a-file),
+[Inno signed uninstallers](https://jrsoftware.org/ishelp/topic_setup_signeduninstaller.htm),
+and [Apple notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
 
 ## Troubleshooting
 
@@ -632,3 +593,19 @@ under `docs/images/`. It does not contact your PLC or an RS485 adapter.
 Before distributing a release, rebuild the desktop package with the existing
 platform build scripts. Test against the intended PLC / register map and serial
 hardware. Windows installers must be built and verified on Windows.
+
+### Desktop verification
+
+Run `python tests/smoke_desktop.py` on macOS to exercise the actual native renderer,
+Help/About dialogs, file-save bridge and server shutdown. This test briefly opens
+an app window and captures its content to `docs/images/desktop-*.png`.
+Run `python -m unittest discover -s tests -v` for API, decoding and save validation.
+
+The desktop renderer is pywebview (WKWebView on macOS). Windows requires the
+Microsoft Edge WebView2 runtime; Linux requires a supported GTK/WebKit or Qt
+renderer. Validate prerequisites on clean target systems before distributing.
+Browser mode (`python app.py`) remains available for development.
+Desktop mode rejects other Host/Origin values. Its script policy permits local
+scripts and the dynamic function generation required by pywebview's native bridge;
+inline scripts and remote script sources remain blocked. Browser mode retains
+its stricter script policy. The bridge only saves JSON/CSV to a user-selected path.

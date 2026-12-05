@@ -1,5 +1,5 @@
 #define MyAppName "Modbus Utility"
-#define MyAppVersion "1.0.0"
+#include "assets\version.iss"
 #define MyAppPublisher "Herin Electronics"
 #define MyAppExeName "ModbusUtility.exe"
 
@@ -17,9 +17,14 @@ Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=admin
+ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 UninstallDisplayIcon={app}\{#MyAppExeName}
-SetupIconFile=logo.ico
+SetupIconFile=assets\app.ico
+#ifdef SignedRelease
+SignTool=release
+SignedUninstaller=yes
+#endif
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -36,4 +41,4 @@ Name: "{group}\Uninstall {#MyAppName}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent runasoriginaluser

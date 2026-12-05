@@ -1,3 +1,17 @@
+Modbus Utility 1.1.0 — Desktop edition
+
+Launch Modbus Utility from Applications (macOS) or Start Menu (Windows).
+The Herin startup screen opens, followed by a dedicated application window.
+Help > Help Contents provides the offline user guide. Click v1.1.0 or
+Help > About Modbus Utility for publisher and version details.
+Help also includes release notes, privacy information and open-source licenses.
+Support: sales@herin.in
+
+Save configurations as JSON and export readings as CSV using system save dialogs.
+Save work before quitting. Closing the app stops polling and its local server.
+Windows requires Microsoft Edge WebView2 Runtime. Linux needs a supported
+GTK/WebKit or Qt renderer. macOS uses the built-in WKWebView engine.
+
 Modbus Utility - Windows User Guide
 Herin Electronics
 
@@ -18,14 +32,16 @@ It supports read functions:
 
 2. Installation
 
-Step 1: Right-click ModbusUtility-Windows-Installer.zip and choose Extract All.
-Open the extracted folder before running the installer.
+Step 1: Download ModbusUtilitySetup-Windows.exe from your trusted publisher.
+No ZIP extraction is required.
 
 Step 2: Double-click:
 
 ModbusUtilitySetup-Windows.exe
 
-Step 3: If Windows asks for administrator permission, click Yes.
+Step 3: Check the publisher shown by Windows before approving installation.
+For a public release, expect a valid signature identifying your supplier.
+Do not disable Windows security to install an unverified download.
 
 Step 4: Follow the installer steps.
 
@@ -39,13 +55,9 @@ Open from:
 
 Start Menu -> Herin Electronics -> Modbus Utility
 
-The software starts a local service and opens the user interface in your default browser.
+The software opens a dedicated desktop window. Its internal service is local to this computer.
 
-Default address:
-
-http://127.0.0.1:8080
-
-If port 8080 is already busy, the software automatically uses another free port and opens the correct address.
+No browser or terminal is needed to use the packaged application.
 
 4. Modbus TCP Use
 

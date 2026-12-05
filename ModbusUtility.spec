@@ -2,9 +2,12 @@
 
 from pathlib import Path
 import sys
+import os
 
 
 ROOT = Path.cwd()
+sys.path.insert(0, str(ROOT))
+from app_metadata import APP_VERSION, APP_BUILD
 
 
 a = Analysis(
@@ -38,15 +41,17 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name="ModbusUtility",
+    icon=str(ROOT / "assets" / ("app.ico" if sys.platform == "win32" else "app.icns")) if sys.platform in ("win32", "darwin") else None,
+    version=str(ROOT / "assets/windows-version.txt") if sys.platform == "win32" else None,
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=False,
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
-    codesign_identity=None,
+    codesign_identity=os.environ.get("MACOS_SIGN_IDENTITY"),
     entitlements_file=None,
 )
 coll = COLLECT(
@@ -54,7 +59,7 @@ coll = COLLECT(
     a.binaries,
     a.datas,
     strip=False,
-    upx=True,
+    upx=False,
     upx_exclude=[],
     name="ModbusUtility",
 )
@@ -64,6 +69,7 @@ if sys.platform == "darwin":
         coll,
         name="Modbus Utility.app",
         bundle_identifier="com.herinelectronics.modbusutility",
-        version="1.0.0",
-        info_plist={"CFBundleDisplayName": "Modbus Utility"},
+        version=APP_VERSION,
+        icon=str(ROOT / "assets/app.icns"),
+        info_plist={"CFBundleDisplayName": "Modbus Utility", "CFBundleShortVersionString": APP_VERSION, "CFBundleVersion": APP_BUILD, "NSHumanReadableCopyright": "Herin Electronics", "NSHighResolutionCapable": True},
     )

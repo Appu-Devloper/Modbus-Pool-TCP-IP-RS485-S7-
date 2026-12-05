@@ -63,5 +63,5 @@
  False,
  [],
  'arm64',
- None,
+ 'Developer ID Application: Herin Electronics (QKKBPL7QA6)',
  None)

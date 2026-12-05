@@ -9,6 +9,6 @@ if errorlevel 1 (
     exit /b 1
 )
 echo.
-echo Share release\ModbusUtility-Windows-Installer.zip with users.
+echo Unsigned test installer created in release. See README.md for signed releases.
 start "" "%~dp0release"
 pause

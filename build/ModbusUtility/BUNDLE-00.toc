@@ -1,4 +1,28 @@
-([('ModbusUtility',
+([('AppKit/_AppKit.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/AppKit/_AppKit.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('AppKit/_inlines.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/AppKit/_inlines.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('CoreFoundation/_CoreFoundation.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/CoreFoundation/_CoreFoundation.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('CoreFoundation/_inlines.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/CoreFoundation/_inlines.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('Foundation/_Foundation.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/Foundation/_Foundation.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('Foundation/_inlines.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/Foundation/_inlines.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('ModbusUtility',
    '/Users/vismaya/herin/P4 Nano MOD Scan/build/ModbusUtility/ModbusUtility',
    'EXECUTABLE'),
   ('Python', 'Python.framework/Versions/3.13/Python', 'SYMLINK'),
@@ -11,6 +35,10 @@
    '/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/Resources/Info.plist',
    'DATA'),
   ('Python.framework/Versions/Current', '3.13', 'SYMLINK'),
+  ('WebKit/_WebKit.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/WebKit/_WebKit.cpython-313-darwin.so',
+   'EXTENSION'),
   ('base_library.zip',
    '/Users/vismaya/herin/P4 Nano MOD Scan/build/ModbusUtility/base_library.zip',
    'DATA'),
@@ -121,6 +149,14 @@
    '/Users/vismaya/herin/P4 Nano MOD '
    'Scan/.venv/lib/python3.13/site-packages/markupsafe/_speedups.cpython-313-darwin.so',
    'EXTENSION'),
+  ('objc/_machsignals.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/objc/_machsignals.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('objc/_objc.cpython-313-darwin.so',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/objc/_objc.cpython-313-darwin.so',
+   'EXTENSION'),
   ('python3.13/lib-dynload/_asyncio.cpython-313-darwin.so',
    '/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_asyncio.cpython-313-darwin.so',
    'EXTENSION'),
@@ -168,6 +204,9 @@
    'EXTENSION'),
   ('python3.13/lib-dynload/_decimal.cpython-313-darwin.so',
    '/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_decimal.cpython-313-darwin.so',
+   'EXTENSION'),
+  ('python3.13/lib-dynload/_elementtree.cpython-313-darwin.so',
+   '/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_elementtree.cpython-313-darwin.so',
    'EXTENSION'),
   ('python3.13/lib-dynload/_hashlib.cpython-313-darwin.so',
    '/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_hashlib.cpython-313-darwin.so',
@@ -277,6 +316,38 @@
   ('python3.13/lib-dynload/zlib.cpython-313-darwin.so',
    '/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/zlib.cpython-313-darwin.so',
    'EXTENSION'),
+  ('python_snap7-3.7.0.dist-info/INSTALLER',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/INSTALLER',
+   'DATA'),
+  ('python_snap7-3.7.0.dist-info/METADATA',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/METADATA',
+   'DATA'),
+  ('python_snap7-3.7.0.dist-info/RECORD',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/RECORD',
+   'DATA'),
+  ('python_snap7-3.7.0.dist-info/REQUESTED',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/REQUESTED',
+   'DATA'),
+  ('python_snap7-3.7.0.dist-info/WHEEL',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/WHEEL',
+   'DATA'),
+  ('python_snap7-3.7.0.dist-info/entry_points.txt',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/entry_points.txt',
+   'DATA'),
+  ('python_snap7-3.7.0.dist-info/licenses/LICENSE',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('python_snap7-3.7.0.dist-info/top_level.txt',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/python_snap7-3.7.0.dist-info/top_level.txt',
+   'DATA'),
   ('setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER',
    '/Users/vismaya/herin/P4 Nano MOD '
    'Scan/.venv/lib/python3.13/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER',
@@ -310,14 +381,44 @@
    'Scan/.venv/lib/python3.13/site-packages/setuptools/_vendor/jaraco/text/Lorem '
    'ipsum.txt',
    'DATA'),
+  ('static/app-icon.png',
+   '/Users/vismaya/herin/P4 Nano MOD Scan/static/app-icon.png',
+   'DATA'),
   ('static/app.js',
    '/Users/vismaya/herin/P4 Nano MOD Scan/static/app.js',
    'DATA'),
   ('static/style.css',
    '/Users/vismaya/herin/P4 Nano MOD Scan/static/style.css',
    'DATA'),
+  ('static/third-party.txt',
+   '/Users/vismaya/herin/P4 Nano MOD Scan/static/third-party.txt',
+   'DATA'),
   ('templates/index.html',
    '/Users/vismaya/herin/P4 Nano MOD Scan/templates/index.html',
+   'DATA'),
+  ('webview/js/api.js',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/webview/js/api.js',
+   'DATA'),
+  ('webview/js/customize.js',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/webview/js/customize.js',
+   'DATA'),
+  ('webview/js/finish.js',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/webview/js/finish.js',
+   'DATA'),
+  ('webview/js/lib/dom_json.js',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/webview/js/lib/dom_json.js',
+   'DATA'),
+  ('webview/js/lib/polyfill.js',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/webview/js/lib/polyfill.js',
+   'DATA'),
+  ('webview/js/state.js',
+   '/Users/vismaya/herin/P4 Nano MOD '
+   'Scan/.venv/lib/python3.13/site-packages/webview/js/state.js',
    'DATA'),
   ('werkzeug-3.1.8.dist-info/INSTALLER',
    '/Users/vismaya/herin/P4 Nano MOD '

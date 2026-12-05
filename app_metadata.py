@@ -1,0 +1,6 @@
+"""Shared product identity for the UI, launcher and release tooling."""
+APP_NAME = "Modbus Utility"
+APP_VERSION = "1.1.0"
+APP_BUILD = "110"
+PUBLISHER = "Herin Electronics"
+SUPPORT_EMAIL = "sales@herin.in"
